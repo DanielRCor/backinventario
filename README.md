@@ -60,6 +60,8 @@ Antes de instalar este proyecto necesitas tener:
 
 ---
 
+# Backend Inventario - Guía de Instalación
+
 ## Instalación
 
 ### 1. Clonar el repositorio
@@ -70,90 +72,197 @@ Descarga el proyecto o clónalo desde GitHub.
 
 ```bash
 cd inventario-backend
-3. Instalar dependencias
+```
+
+### 3. Instalar dependencias
+
+```bash
 npm install
-Configuración de la base de datos
-Este backend usa PostgreSQL.
-Archivo de configuración
+```
+
+---
+
+# Configuración de la Base de Datos
+
+Este backend utiliza **PostgreSQL**.
+
+## Archivo de configuración
+
 Debes revisar el archivo:
+
+```bash
 .env
-Dentro encontrarás una variable parecida a esta:
+```
+
+Dentro encontrarás una variable similar a esta:
+
+```env
 DATABASE_URL="postgresql://postgres:TU_CLAVE@localhost:5432/inventario_db?schema=public"
-Qué debes cambiar
-TU_CLAVE → la contraseña de tu PostgreSQL
-inventario_db → nombre de tu base de datos, si usas otro
-Base de datos
+```
+
+### Qué debes cambiar
+
+- `TU_CLAVE` → Contraseña de tu usuario PostgreSQL.
+- `inventario_db` → Nombre de tu base de datos (si utilizas otro nombre).
+
+## Crear la base de datos
+
 Crea una base de datos llamada:
+
+```sql
 inventario_db
-Si prefieres otro nombre, asegúrate de actualizar DATABASE_URL.
-Estructura de la base de datos
-El proyecto usa Prisma como ORM y el esquema está definido en:
+```
+
+Si decides utilizar otro nombre, recuerda actualizar la variable `DATABASE_URL`.
+
+---
+
+# Estructura de la Base de Datos
+
+El proyecto utiliza **Prisma ORM**.
+
+El esquema principal se encuentra en:
+
+```bash
 prisma/schema.prisma
-Ahí están definidas todas las tablas, relaciones y enums del sistema.
-Crear tablas en la base de datos
-Una vez configurado el .env, ejecuta:
+```
+
+Allí están definidas:
+
+- Tablas
+- Relaciones
+- Enumeraciones (Enums)
+- Restricciones
+
+---
+
+# Crear las tablas
+
+Una vez configurado el archivo `.env`, ejecuta:
+
+```bash
 npx prisma generate
 npx prisma migrate dev
-Si tu entorno no tiene migraciones aún, puedes usar el archivo SQL del esquema como base para crear la base de datos manualmente.
-Datos iniciales
-Para cargar datos básicos iniciales como:
-Usuario administrador
-Categorías
-Unidades de medida
-Almacén principal
-Series de comprobantes
-ejecuta:
+```
+
+Si tu entorno no tiene migraciones disponibles, puedes utilizar el archivo SQL del esquema para crear la base de datos manualmente.
+
+---
+
+# Datos Iniciales (Seed)
+
+Para cargar información básica del sistema:
+
+- Usuario administrador
+- Categorías
+- Unidades de medida
+- Almacén principal
+- Series de comprobantes
+
+Ejecuta:
+
+```bash
 npm run seed
-Ejecutar el backend
-Modo desarrollo
+```
+
+---
+
+# Ejecutar el Backend
+
+## Modo desarrollo
+
+```bash
 npm run start:dev
-Modo producción
+```
+
+## Modo producción
+
+```bash
 npm run build
 npm run start:prod
-Endpoints principales
+```
+
+---
+
+# Endpoints Principales
+
 La API expone módulos para:
-Autenticación
-Productos
-Categorías
-Unidades de medida
-Proveedores
-Clientes
-Almacenes
-Órdenes de compra
-Ingreso de mercadería
-Facturación
-Despachos
-Dashboard
-Reportes
-Documentación Swagger
-Una vez levantado el backend, puedes revisar la documentación en:
+
+- Autenticación
+- Productos
+- Categorías
+- Unidades de medida
+- Proveedores
+- Clientes
+- Almacenes
+- Órdenes de compra
+- Ingreso de mercadería
+- Facturación
+- Despachos
+- Dashboard
+- Reportes
+
+---
+
+# Documentación Swagger
+
+Una vez iniciado el backend, la documentación estará disponible en:
+
+```text
 http://localhost:3000/api/docs
-Variables de entorno
-Ejemplo de archivo .env:
+```
+
+---
+
+# Variables de Entorno
+
+Ejemplo de archivo `.env`:
+
+```env
 DATABASE_URL="postgresql://postgres:TU_CLAVE@localhost:5432/inventario_db?schema=public"
+
 JWT_SECRET="your-super-secret-jwt-key-change-in-production"
+
 JWT_EXPIRES_IN="24h"
+
 PORT=3000
+
 NODE_ENV=development
+
 CORS_ORIGIN="http://localhost:5173"
-Scripts disponibles
+```
+
+---
+
+# Scripts Disponibles
+
+```bash
 npm run start:dev
 npm run build
 npm run start:prod
 npm run seed
 npm run test
 npm run lint
-Flujo general del sistema
-El usuario inicia sesión.
-Registra productos y almacenes.
-Crea órdenes de compra.
-Registra el ingreso de mercadería.
-El stock se actualiza automáticamente.
-Se emiten facturas o boletas.
-Se registran despachos.
-Se consultan movimientos de inventario.
-Notas importantes
-Este proyecto usa PostgreSQL como base de datos.
-El backend corre por defecto en el puerto 3000.
-Si el puerto está ocupado, debes liberar el proceso anterior o cambiar el puerto en .env.
-El frontend consume esta API desde otro repositorio.
+```
+
+---
+
+# Flujo General del Sistema
+
+1. El usuario inicia sesión.
+2. Registra productos y almacenes.
+3. Crea órdenes de compra.
+4. Registra el ingreso de mercadería.
+5. El stock se actualiza automáticamente.
+6. Se emiten facturas o boletas.
+7. Se registran despachos.
+8. Se consultan movimientos de inventario.
+
+---
+
+# Notas Importantes
+
+- Este proyecto utiliza **PostgreSQL** como motor de base de datos.
+- El backend corre por defecto en el puerto **3000**.
+- Si el puerto está ocupado, libera el proceso o cambia el valor de `PORT` en el archivo `.env`.
+- El frontend consume esta API desde un repositorio independiente.
