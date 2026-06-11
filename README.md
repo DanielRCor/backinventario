@@ -29,14 +29,14 @@ API backend para un sistema de inventario, ventas, compras, facturación, despac
 
 Este proyecto administra el flujo completo de un sistema comercial e inventario:
 
-- autenticación de usuarios
-- gestión de productos
-- gestión de almacenes
-- órdenes de compra
-- ingreso de mercadería
-- facturación
-- despachos
-- kardex / movimientos de stock
+- Autenticación de usuarios
+- Gestión de productos
+- Gestión de almacenes
+- Órdenes de compra
+- Ingreso de mercadería
+- Facturación
+- Despachos
+- Kardex / movimientos de stock
 
 ---
 
@@ -97,11 +97,11 @@ npx prisma migrate dev
 Si tu entorno no tiene migraciones aún, puedes usar el archivo SQL del esquema como base para crear la base de datos manualmente.
 Datos iniciales
 Para cargar datos básicos iniciales como:
-usuario administrador
-categorías
-unidades de medida
-almacén principal
-series de comprobantes
+Usuario administrador
+Categorías
+Unidades de medida
+Almacén principal
+Series de comprobantes
 ejecuta:
 npm run seed
 Ejecutar el backend
@@ -112,19 +112,19 @@ npm run build
 npm run start:prod
 Endpoints principales
 La API expone módulos para:
-autenticación
-productos
-categorías
-unidades de medida
-proveedores
-clientes
-almacenes
-órdenes de compra
-ingreso de mercadería
-facturación
-despachos
-dashboard
-reportes
+Autenticación
+Productos
+Categorías
+Unidades de medida
+Proveedores
+Clientes
+Almacenes
+Órdenes de compra
+Ingreso de mercadería
+Facturación
+Despachos
+Dashboard
+Reportes
 Documentación Swagger
 Una vez levantado el backend, puedes revisar la documentación en:
 http://localhost:3000/api/docs
@@ -156,4 +156,4 @@ Notas importantes
 Este proyecto usa PostgreSQL como base de datos.
 El backend corre por defecto en el puerto 3000.
 Si el puerto está ocupado, debes liberar el proceso anterior o cambiar el puerto en .env.
-El frontend consume esta API desde otro repositori
+El frontend consume esta API desde otro repositorio.
