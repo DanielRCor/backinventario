@@ -159,6 +159,16 @@ export class InvoicesService {
       include: {
         customer: true,
         warehouse: true,
+        dispatches: {
+          select: {
+            id: true,
+            dispatchNumber: true,
+            status: true,
+            dispatchDate: true,
+            deliveryDate: true,
+          },
+          orderBy: { createdAt: 'desc' },
+        },
         details: {
           include: {
             product: true,
