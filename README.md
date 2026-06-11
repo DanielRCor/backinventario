@@ -21,78 +21,248 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+# Inventario Backend
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+API backend para un sistema de inventario, ventas, compras, facturación, despachos y almacenes.
 
-## Project setup
+## Descripción
+
+Este proyecto administra el flujo completo de un sistema comercial e inventario:
+
+- Autenticación de usuarios
+- Gestión de productos
+- Gestión de almacenes
+- Órdenes de compra
+- Ingreso de mercadería
+- Facturación
+- Despachos
+- Kardex / movimientos de stock
+
+---
+
+## Tecnologías
+
+- NestJS
+- Prisma
+- PostgreSQL
+- JWT
+- TypeScript
+
+---
+
+## Requisitos previos
+
+Antes de instalar este proyecto necesitas tener:
+
+- Node.js instalado
+- PostgreSQL instalado y ejecutándose
+- npm instalado
+
+---
+
+# Backend Inventario - Guía de Instalación
+
+## Instalación
+
+### 1. Clonar el repositorio
+
+Descarga el proyecto o clónalo desde GitHub.
+
+### 2. Entrar a la carpeta del backend
 
 ```bash
-$ npm install
+cd inventario-backend
 ```
 
-## Compile and run the project
+### 3. Instalar dependencias
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm install
 ```
 
-## Run tests
+---
+
+# Configuración de la Base de Datos
+
+Este backend utiliza **PostgreSQL**.
+
+## Archivo de configuración
+
+Debes revisar el archivo:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+.env
 ```
 
-## Deployment
+Dentro encontrarás una variable similar a esta:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+```env
+DATABASE_URL="postgresql://postgres:TU_CLAVE@localhost:5432/inventario_db?schema=public"
+```
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Qué debes cambiar
+
+- `TU_CLAVE` → Contraseña de tu usuario PostgreSQL.
+- `inventario_db` → Nombre de tu base de datos (si utilizas otro nombre).
+
+## Crear la base de datos
+
+Crea una base de datos llamada:
+
+```sql
+inventario_db
+```
+
+Si decides utilizar otro nombre, recuerda actualizar la variable `DATABASE_URL`.
+
+---
+
+# Estructura de la Base de Datos
+
+El proyecto utiliza **Prisma ORM**.
+
+El esquema principal se encuentra en:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+prisma/schema.prisma
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Allí están definidas:
 
-## Resources
+- Tablas
+- Relaciones
+- Enumeraciones (Enums)
+- Restricciones
 
-Check out a few resources that may come in handy when working with NestJS:
+---
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Crear las tablas
 
-## Support
+Una vez configurado el archivo `.env`, ejecuta:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+npx prisma generate
+npx prisma migrate dev
+```
 
-## Stay in touch
+Si tu entorno no tiene migraciones disponibles, puedes utilizar el archivo SQL del esquema para crear la base de datos manualmente.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
 
-## License
+# Datos Iniciales (Seed)
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Para cargar información básica del sistema:
+
+- Usuario administrador
+- Categorías
+- Unidades de medida
+- Almacén principal
+- Series de comprobantes
+
+Ejecuta:
+
+```bash
+npm run seed
+```
+
+---
+
+# Ejecutar el Backend
+
+## Modo desarrollo
+
+```bash
+npm run start:dev
+```
+
+## Modo producción
+
+```bash
+npm run build
+npm run start:prod
+```
+
+---
+
+# Endpoints Principales
+
+La API expone módulos para:
+
+- Autenticación
+- Productos
+- Categorías
+- Unidades de medida
+- Proveedores
+- Clientes
+- Almacenes
+- Órdenes de compra
+- Ingreso de mercadería
+- Facturación
+- Despachos
+- Dashboard
+- Reportes
+
+---
+
+# Documentación Swagger
+
+Una vez iniciado el backend, la documentación estará disponible en:
+
+```text
+http://localhost:3000/api/docs
+```
+
+---
+
+# Variables de Entorno
+
+Ejemplo de archivo `.env`:
+
+```env
+DATABASE_URL="postgresql://postgres:TU_CLAVE@localhost:5432/inventario_db?schema=public"
+
+JWT_SECRET="your-super-secret-jwt-key-change-in-production"
+
+JWT_EXPIRES_IN="24h"
+
+PORT=3000
+
+NODE_ENV=development
+
+CORS_ORIGIN="http://localhost:5173"
+```
+
+---
+
+# Scripts Disponibles
+
+```bash
+npm run start:dev
+npm run build
+npm run start:prod
+npm run seed
+npm run test
+npm run lint
+```
+
+---
+
+# Flujo General del Sistema
+
+1. El usuario inicia sesión.
+2. Registra productos y almacenes.
+3. Crea órdenes de compra.
+4. Registra el ingreso de mercadería.
+5. El stock se actualiza automáticamente.
+6. Se emiten facturas o boletas.
+7. Se registran despachos.
+8. Se consultan movimientos de inventario.
+
+---
+
+# Notas Importantes
+
+- Este proyecto utiliza **PostgreSQL** como motor de base de datos.
+- El backend corre por defecto en el puerto **3000**.
+- Si el puerto está ocupado, libera el proceso o cambia el valor de `PORT` en el archivo `.env`.
+- El frontend consume esta API desde un repositorio independiente.
